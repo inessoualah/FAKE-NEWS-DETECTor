@@ -1,0 +1,359 @@
+{
+  "project": "AI Fake News Detector",
+  "trained_at": "2026-12-12T21:06:02",
+  "trained_with": "notebooks/fake_news_detection.ipynb",
+  "sklearn_version": "1.9.1",
+  "python_version": "3.13.18",
+  "dataset": {
+    "name": "ISOT Fake News Dataset (Fake.csv + True.csv)",
+    "raw": {
+      "Fake.csv": {
+        "rows": 23481,
+        "columns": [
+          "title",
+          "text",
+          "subject",
+          "date"
+        ],
+        "missing_values": {
+          "title": 0,
+          "text": 0,
+          "subject": 0,
+          "date": 0
+        },
+        "duplicate_rows": 3,
+        "duplicate_texts": 6026,
+        "empty_texts": 630,
+        "subjects": {
+          "News": 9050,
+          "politics": 6841,
+          "left-news": 4459,
+          "Government News": 1570,
+          "US_News": 783,
+          "Middle-east": 778
+        }
+      },
+      "True.csv": {
+        "rows": 21417,
+        "columns": [
+          "title",
+          "text",
+          "subject",
+          "date"
+        ],
+        "missing_values": {
+          "title": 0,
+          "text": 0,
+          "subject": 0,
+          "date": 0
+        },
+        "duplicate_rows": 206,
+        "duplicate_texts": 225,
+        "empty_texts": 1,
+        "subjects": {
+          "politicsNews": 11272,
+          "worldnews": 10145
+        }
+      }
+    },
+    "cleaning_steps": {
+      "merged_rows": 44898,
+      "after_dropping_missing": 44898,
+      "after_dropping_short_texts": 44048,
+      "after_dropping_conflicts": 44048,
+      "after_dropping_duplicates": 38227
+    },
+    "class_counts": {
+      "REAL": 20924,
+      "FAKE": 17303
+    },
+    "min_words": 25,
+    "conflicting_rows_removed": 0,
+    "leakage_notes": [
+      "'subject' values shared by both classes: none -> the column alone separates the classes, so it is excluded from the model.",
+      "99.2% of True.csv articles contain the '(Reuters)' dateline -> removed from both classes during preprocessing."
+    ]
+  },
+  "split": {
+    "test_size": 0.2,
+    "stratified": true,
+    "random_state": 42,
+    "train_size": 30581,
+    "test_size_n": 7646,
+    "test_class_counts": {
+      "REAL": 4185,
+      "FAKE": 3461
+    },
+    "test_articles_with_title_seen_in_train": 32
+  },
+  "model": {
+    "pipeline": "clean_text -> TfidfVectorizer -> LogisticRegression",
+    "tfidf": {
+      "stop_words": "english",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 50000,
+      "min_df": 3,
+      "max_df": 0.9,
+      "sublinear_tf": true,
+      "vocabulary_size": 50000
+    },
+    "logistic_regression": {
+      "C": 1.0,
+      "max_iter": 1000,
+      "solver": "liblinear"
+    },
+    "positive_class": "FAKE (label 1)",
+    "fit_seconds": 31.6
+  },
+  "cross_validation": {
+    "folds": 5,
+    "accuracy_mean": 0.9818515190968184,
+    "accuracy_std": 0.0013196206182271436,
+    "f1_mean": 0.9797891285319986,
+    "f1_std": 0.0014556031827871708
+  },
+  "test_metrics": {
+    "accuracy": 0.9828668584880984,
+    "precision_fake": 0.9871269748390872,
+    "recall_fake": 0.9748627564287778,
+    "f1_fake": 0.9809565343799971,
+    "roc_auc": 0.9978416608068676,
+    "precision_macro": 0.9832749349124481,
+    "recall_macro": 0.9821745084413901,
+    "f1_macro": 0.9826926972387326
+  },
+  "confusion_matrix": {
+    "labels": [
+      "REAL",
+      "FAKE"
+    ],
+    "matrix": [
+      [
+        4141,
+        44
+      ],
+      [
+        87,
+        3374
+      ]
+    ],
+    "tn": 4141,
+    "fp": 44,
+    "fn": 87,
+    "tp": 3374
+  },
+  "classification_report": {
+    "REAL": {
+      "precision": 0.9794228949858089,
+      "recall": 0.9894862604540023,
+      "f1-score": 0.9844288600974682,
+      "support": 4185.0
+    },
+    "FAKE": {
+      "precision": 0.9871269748390872,
+      "recall": 0.9748627564287778,
+      "f1-score": 0.9809565343799971,
+      "support": 3461.0
+    },
+    "accuracy": 0.9828668584880984,
+    "macro avg": {
+      "precision": 0.9832749349124481,
+      "recall": 0.9821745084413901,
+      "f1-score": 0.9826926972387326,
+      "support": 7646.0
+    },
+    "weighted avg": {
+      "precision": 0.9829101851208071,
+      "recall": 0.9828668584880984,
+      "f1-score": 0.982857094558864,
+      "support": 7646.0
+    }
+  },
+  "classification_report_text": "              precision    recall  f1-score   support\n\n        REAL     0.9794    0.9895    0.9844      4185\n        FAKE     0.9871    0.9749    0.9810      3461\n\n    accuracy                         0.9829      7646\n   macro avg     0.9833    0.9822    0.9827      7646\nweighted avg     0.9829    0.9829    0.9829      7646\n",
+  "top_terms": {
+    "fake": [
+      {
+        "term": "video",
+        "weight": 10.428217209338403
+      },
+      {
+        "term": "just",
+        "weight": 7.948129808847618
+      },
+      {
+        "term": "gop",
+        "weight": 6.587136474808091
+      },
+      {
+        "term": "read",
+        "weight": 6.378734338326146
+      },
+      {
+        "term": "watch",
+        "weight": 5.703719779725922
+      },
+      {
+        "term": "president trump",
+        "weight": 5.210376915793598
+      },
+      {
+        "term": "obama",
+        "weight": 5.197306441713468
+      },
+      {
+        "term": "america",
+        "weight": 5.0483144493308165
+      },
+      {
+        "term": "like",
+        "weight": 4.564203392580395
+      },
+      {
+        "term": "president obama",
+        "weight": 4.552096378076127
+      },
+      {
+        "term": "hillary",
+        "weight": 4.480458098584187
+      },
+      {
+        "term": "breaking",
+        "weight": 4.237225265067839
+      },
+      {
+        "term": "mr",
+        "weight": 3.9517799550030057
+      },
+      {
+        "term": "didn",
+        "weight": 3.8758923318915164
+      },
+      {
+        "term": "rep",
+        "weight": 3.698337919450757
+      },
+      {
+        "term": "fact",
+        "weight": 3.6874196923474822
+      },
+      {
+        "term": "sen",
+        "weight": 3.665691639966311
+      },
+      {
+        "term": "isn",
+        "weight": 3.661846461202335
+      },
+      {
+        "term": "wire",
+        "weight": 3.4193755824383367
+      },
+      {
+        "term": "doesn",
+        "weight": 3.404131806646193
+      }
+    ],
+    "real": [
+      {
+        "term": "said",
+        "weight": -14.548464539210615
+      },
+      {
+        "term": "president donald",
+        "weight": -6.92108082744698
+      },
+      {
+        "term": "wednesday",
+        "weight": -5.869714189912243
+      },
+      {
+        "term": "tuesday",
+        "weight": -5.726625684264949
+      },
+      {
+        "term": "thursday",
+        "weight": -5.210255346155916
+      },
+      {
+        "term": "friday",
+        "weight": -4.844013981779382
+      },
+      {
+        "term": "washington",
+        "weight": -4.2879587539121085
+      },
+      {
+        "term": "nov",
+        "weight": -4.258718346201743
+      },
+      {
+        "term": "monday",
+        "weight": -4.255179827167005
+      },
+      {
+        "term": "republican",
+        "weight": -4.196167763273372
+      },
+      {
+        "term": "said statement",
+        "weight": -4.0266977401251465
+      },
+      {
+        "term": "minister",
+        "weight": -3.867565956570075
+      },
+      {
+        "term": "president barack",
+        "weight": -3.598932784775801
+      },
+      {
+        "term": "spokesman",
+        "weight": -3.409017977822133
+      },
+      {
+        "term": "democratic",
+        "weight": -3.31638347592593
+      },
+      {
+        "term": "told",
+        "weight": -3.2860944894226214
+      },
+      {
+        "term": "presidential",
+        "weight": -3.1754289194973495
+      },
+      {
+        "term": "reporters",
+        "weight": -3.082503716018612
+      },
+      {
+        "term": "comment",
+        "weight": -3.0275173061011005
+      },
+      {
+        "term": "trump said",
+        "weight": -2.952465359653969
+      }
+    ]
+  },
+  "shortcut_audit": {
+    "accuracy_without_shortcut_removal": 0.9890138634580172,
+    "f1_fake_without_shortcut_removal": 0.987794245858762,
+    "top_real_terms_without_shortcut_removal": [
+      "reuters",
+      "said",
+      "washington reuters",
+      "washington",
+      "president donald",
+      "wednesday",
+      "tuesday",
+      "reuters president",
+      "thursday",
+      "friday"
+    ],
+    "explanation": "Same split, same TF-IDF + Logistic Regression settings, but the text is only lowercased. Compare the top REAL terms: the source signature dominates."
+  }
+}
